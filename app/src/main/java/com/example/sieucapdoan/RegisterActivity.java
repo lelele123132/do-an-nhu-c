@@ -1,7 +1,6 @@
 package com.example.sieucapdoan;
 
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.widget.*;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -26,28 +25,34 @@ public class RegisterActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
 
         btnRegister.setOnClickListener(v -> {
-            String e = email.getText().toString().trim();
-            String p = password.getText().toString().trim();
 
-            // ❗ Validate
-            if (TextUtils.isEmpty(e)) {
-                email.setError("Nhập email");
+            String userEmail = email.getText().toString().trim();
+            String userPass = password.getText().toString().trim();
+
+            if(userEmail.isEmpty() || userPass.isEmpty()){
+                Toast.makeText(this, "Nhập đầy đủ", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            if (TextUtils.isEmpty(p) || p.length() < 6) {
-                password.setError("Mật khẩu >= 6 ký tự");
+            if(userPass.length() < 6){
+                Toast.makeText(this, "Mật khẩu >= 6 ký tự", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            // 🔥 Register Firebase
-            mAuth.createUserWithEmailAndPassword(e, p)
+            btnRegister.setEnabled(false);
+
+            mAuth.createUserWithEmailAndPassword(userEmail, userPass)
                     .addOnCompleteListener(task -> {
-                        if (task.isSuccessful()) {
-                            Toast.makeText(this, "Đăng ký thành công", Toast.LENGTH_SHORT).show();
-                            finish(); // quay lại login
-                        } else {
-                            Toast.makeText(this, "Lỗi: " + task.getException().getMessage(), Toast.LENGTH_LONG).show();
+
+                        btnRegister.setEnabled(true);
+
+                        if(task.isSuccessful()){
+                            Toast.makeText(this, "Đăng ký thành công 🎉", Toast.LENGTH_SHORT).show();
+                            finish();
+                        }else{
+                            Toast.makeText(this,
+                                    "Lỗi: " + task.getException().getMessage(),
+                                    Toast.LENGTH_LONG).show();
                         }
                     });
         });
