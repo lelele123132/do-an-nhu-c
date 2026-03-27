@@ -1,69 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D47A1">
+    tools:context=".MainActivity">
 
-    <!-- Title -->
-    <TextView
-        android:id="@+id/txtTitle"
-        android:text="Đăng nhập"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="#FFFFFF"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="80dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-
-    <!-- Email -->
-    <EditText
-        android:id="@+id/edtEmail"
-        android:hint="Email"
-        android:textColor="#000"
-        android:background="#FFFFFF"
-        android:padding="12dp"
-        android:layout_marginTop="40dp"
-        android:layout_below="@id/txtTitle"
-        android:layout_marginHorizontal="30dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-    <!-- Password -->
-    <EditText
-        android:id="@+id/edtPassword"
-        android:hint="Mật khẩu"
-        android:inputType="textPassword"
-        android:textColor="#000"
-        android:background="#FFFFFF"
-        android:padding="12dp"
-        android:layout_marginTop="15dp"
-        android:layout_below="@id/edtEmail"
-        android:layout_marginHorizontal="30dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-    <!-- Login button -->
-    <Button
-        android:id="@+id/btnLogin"
-        android:text="Đăng nhập"
-        android:textColor="#FFFFFF"
-        android:background="#1976D2"
-        android:layout_marginTop="25dp"
-        android:layout_below="@id/edtPassword"
-        android:layout_marginHorizontal="30dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-
-    <!-- Register -->
-    <TextView
-        android:id="@+id/txtRegister"
-        android:text="Chưa có tài khoản? Đăng ký"
-        android:textColor="#BBDEFB"
-        android:layout_below="@id/btnLogin"
-        android:layout_marginTop="15dp"
-        android:layout_centerHorizontal="true"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
-
-</RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
