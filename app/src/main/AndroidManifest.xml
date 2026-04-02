@@ -1,28 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
     <!-- 🔥 THÊM DÒNG NÀY -->
-    <uses-permission android:name="android.permission.INTERNET"/>
-
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.SieuCapDoAn">
-
-        <activity android:name=".MainActivity" />
-        <activity android:name=".RegisterActivity" />
-
+        <activity
+            android:name="com.example.myapp.ChoThueActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.myapp.ThueActivity"
+            android:exported="false" />
+        <activity android:name="com.example.myapp.MainActivity$MainActivity" />
+        <activity android:name="com.example.myapp.RegisterActivity" />
         <activity
             android:name=".LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
     </application>
 
 </manifest>

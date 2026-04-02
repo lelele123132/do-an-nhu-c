@@ -1,31 +1,96 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="24dp"
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <EditText
-        android:id="@+id/email"
-        android:hint="Email"
+    <!-- Background -->
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_house" />
 
-    <EditText
-        android:id="@+id/password"
-        android:hint="Password"
-        android:inputType="textPassword"
+    <!-- Overlay -->
+    <View
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="match_parent"
+        android:background="#55000000"/>
 
-    <Button
-        android:id="@+id/btnLogin"
-        android:text="Đăng nhập"
+    <!-- Glass Card -->
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="24dp"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_margin="24dp"
+        android:background="@drawable/bg_glass"
+        android:elevation="12dp">
 
-    <Button
-        android:id="@+id/btnGoRegister"
-        android:text="Đăng ký"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
-</LinearLayout>
+        <!-- Title -->
+        <TextView
+            android:text="🏠 HomeRent"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:layout_marginBottom="4dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Đăng nhập để tìm nhà"
+            android:textColor="#DDFFFFFF"
+            android:layout_marginBottom="20dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <!-- Email -->
+        <EditText
+            android:id="@+id/email"
+            android:hint="Email"
+            android:textColor="#000000"
+            android:textColorHint="#66000000"
+            android:background="@drawable/bg_textbox_selector"
+            android:padding="16dp"
+            android:elevation="6dp"
+            android:layout_marginBottom="14dp"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"/>
+
+        <!-- Password -->
+        <EditText
+            android:id="@+id/password"
+            android:hint="Mật khẩu"
+            android:textColor="#000000"
+            android:textColorHint="#66000000"
+            android:inputType="textPassword"
+            android:background="@drawable/bg_textbox_selector"
+            android:padding="16dp"
+            android:elevation="6dp"
+            android:layout_marginBottom="18dp"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"/>
+
+        <!-- Login -->
+        <Button
+            android:id="@+id/btnLogin"
+            android:text="Đăng nhập"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:background="@drawable/bg_textbox_glass"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"/>
+
+        <!-- Register -->
+        <Button
+            android:id="@+id/btnGoRegister"
+            android:text="Tạo tài khoản"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_textbox_glass"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

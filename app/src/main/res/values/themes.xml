@@ -1,9 +1,11 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
+
     <!-- Base application theme. -->
-    <style name="Base.Theme.SieuCapDoAn" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <style name="Base.Theme.sieucapdoan" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- giữ nguyên, không thêm gì -->
     </style>
 
-    <style name="Theme.SieuCapDoAn" parent="Base.Theme.SieuCapDoAn" />
+    <!-- chỉ sửa tên -->
+    <style name="Theme.SieuCapDoAn" parent="Base.Theme.sieucapdoan" />
+
 </resources>
